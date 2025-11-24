@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Data Analytics Platform</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Header -->
+    <nav class="bg-gradient-to-r from-blue-600 to-blue-800 text-white shadow-lg">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center">
+                    <i class="fas fa-brain text-3xl mr-3"></i>
+                    <h1 class="text-2xl font-bold">AI Analytics Platform</h1>
+                </div>
+                <div class="text-sm">
+                    <span class="bg-green-500 px-3 py-1 rounded-full">
+                        <i class="fas fa-circle text-xs mr-1"></i>Online
+                    </span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+
+    <div class="container mx-auto px-4 py-6">
+        <!-- Welcome Section -->
+        <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+            <h2 class="text-2xl font-bold text-gray-800 mb-3">
+                Welcome to Your AI-Powered Analytics Platform
+            </h2>
+            <p class="text-gray-600 mb-4">
+                Ask questions about your data in natural language and get instant SQL queries with AI-powered insights.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-blue-50 p-4 rounded-lg">
+                    <i class="fas fa-comments text-blue-600 text-xl mb-2"></i>
+                    <h4 class="font-semibold text-gray-800">Natural Language</h4>
+                    <p class="text-sm text-gray-600">Ask questions in plain English</p>
+                </div>
+                <div class="bg-green-50 p-4 rounded-lg">
+                    <i class="fas fa-code text-green-600 text-xl mb-2"></i>
+                    <h4 class="font-semibold text-gray-800">SQL Generation</h4>
+                    <p class="text-sm text-gray-600">Get optimized SQL queries instantly</p>
+                </div>
+                <div class="bg-purple-50 p-4 rounded-lg">
+                    <i class="fas fa-lightbulb text-purple-600 text-xl mb-2"></i>
+                    <h4 class="font-semibold text-gray-800">AI Insights</h4>
+                    <p class="text-sm text-gray-600">Discover patterns and trends</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Query Interface -->
+        <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+            <h3 class="text-xl font-bold text-gray-800 mb-4">
+                <i class="fas fa-search mr-2 text-blue-600"></i>
+                Natural Language Query
+            </h3>
+
+            <div class="space-y-4">
+                <textarea id="queryInput"
+                          class="w-full p-4 border-2 border-gray-200 rounded-lg focus:border-blue-500 focus:outline-none resize-none transition-colors"
+                          rows="3"
+                          placeholder="Ask a question about your data...
+
+Examples:
+• Show me sales trends for the last 6 months
+• Which product categories are growing fastest?
+• Compare revenue by region this quarter"></textarea>
+
+                <div class="flex items-center justify-between">
+                    <button id="submitQuery"
+                            onclick="processQuery()"
+                            class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium transition-colors flex items-center">
+                        <i class="fas fa-paper-plane mr-2"></i>
+                        Process Query
+                    </button>
+                    <div id="status" class="text-sm text-gray-600">Ready to process queries</div>
+                </div>
+            </div>
+
+            <!-- Sample Queries -->
+            <div class="mt-6">
+                <h4 class="text-lg font-semibold text-gray-800 mb-3">
+                    <i class="fas fa-magic mr-2 text-yellow-500"></i>
+                    Try These Sample Queries
+                </h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <button onclick="useQuery(this)" class="text-left p-3 bg-gray-50 hover:bg-blue-50 border border-gray-200 hover:border-blue-300 rounded-lg transition-colors">
+                        Show me sales trends for electronics
+                    </button>
+                    <button onclick="useQuery(this)" class="text-left p-3 bg-gray-50 hover:bg-blue-50 border border-gray-200 hover:border-blue-300 rounded-lg transition-colors">
+                        Which customers are most profitable
+                    </button>
+                    <button onclick="useQuery(this)" class="text-left p-3 bg-gray-50 hover:bg-blue-50 border border-gray-200 hover:border-blue-300 rounded-lg transition-colors">
+                        Compare revenue by product category
+                    </button>
+                    <button onclick="useQuery(this)" class="text-left p-3 bg-gray-50 hover:bg-blue-50 border border-gray-200 hover:border-blue-300 rounded-lg transition-colors">
+                        Show quarterly growth patterns
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div id="results" class="hidden space-y-6">
+            <!-- SQL Output -->
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">
+                    <i class="fas fa-code mr-2 text-green-600"></i>
+                    Generated SQL Query
+                </h3>
+                <div class="bg-gray-900 rounded-lg p-4 overflow-x-auto">
+                    <pre id="sqlOutput" class="text-green-400 text-sm"></pre>
+                </div>
+                <div class="mt-3 flex items-center justify-between text-sm text-gray-600">
+                    <span>Execution Time: <span id="execTime" class="font-semibold">--</span></span>
+                    <span>Confidence: <span id="confidence" class="font-semibold">--</span></span>
+                </div>
+            </div>
+
+            <!-- AI Insights -->
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">
+                    <i class="fas fa-brain mr-2 text-purple-600"></i>
+                    AI-Generated Insights
+                </h3>
+                <div id="insightsList" class="space-y-3">
+                    <!-- Insights will be populated here -->
+                </div>
+            </div>
+
+            <!-- Query Stats + Chart -->
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-xl font-bold text-gray-800">
+                        <i class="fas fa-chart-line mr-2 text-blue-600"></i>
+                        Query Statistics
+                    </h3>
+                    <span id="rowsInfo" class="text-sm text-gray-500"></span>
+                </div>
+
+                <!-- Stats cards -->
+                <div id="queryStats" class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                    <!-- Stats will be populated here -->
+                </div>
+
+                <!-- Chart -->
+                <div>
+                    <h4 class="text-lg font-semibold text-gray-800 mb-2">
+                        Visual Analytics
+                    </h4>
+                    <p class="text-sm text-gray-500 mb-3" id="chartDescription">
+                        Chart will adapt to your query result (time trends, categories, or numeric metrics).
+                    </p>
+                    <div class="bg-gray-50 border border-gray-200 rounded-lg p-4">
+                        <canvas id="analyticsChart" height="120"></canvas>
+                        <p id="chartFallback"
+                           class="text-sm text-gray-500 mt-3 hidden">
+                            Not enough structured data to build a chart for this query. Try asking for trends or totals.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-6 mt-12">
+        <div class="container mx-auto px-4 text-center">
+            <p class="mb-2">&copy; 2024 AI-Powered Data Analytics Platform</p>
+            <p class="text-gray-400 text-sm">Built with C#, .NET 10.0, and AI-powered insights</p>
+        </div>
+    </footer>
+
+    <script>
+        let authToken = null;
+
+        function isLoggedIn() {
+            return !!authToken;
+        }
+
+        async function login() {
+            const username = document.getElementById('usernameInput').value.trim();
+            const password = document.getElementById('passwordInput').value.trim();
+            const loginBtn = document.getElementById('loginButton');
+            const loginStatus = document.getElementById('loginStatus');
+
+            if (!username || !password) {
+                showNotification('Please enter username and password', 'warning');
+                return;
+            }
+
+            loginBtn.disabled = true;
+            loginBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Signing in...';
+            loginStatus.textContent = 'Signing in...';
+
+            try {
+                const resp = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ userName: username, password: password })
+                });
+
+                if (!resp.ok) {
+                    const err = await resp.json().catch(() => ({}));
+                    throw new Error(err.error || 'Login failed');
+                }
+
+                const data = await resp.json();
+                authToken = data.token;
+                localStorage.setItem('authToken', authToken);
+                localStorage.setItem('authUserName', data.user.userName || '');
+
+                showNotification('Login successful!', 'success');
+                loginStatus.textContent = `Signed in as ${data.user.userName}`;
+                document.getElementById('authCard').classList.add('border', 'border-green-400');
+
+            } catch (err) {
+                console.error(err);
+                showNotification('Login error: ' + err.message, 'error');
+                loginStatus.textContent = 'Login failed. Check credentials.';
+            } finally {
+                loginBtn.disabled = false;
+                loginBtn.innerHTML = '<i class="fas fa-sign-in-alt mr-2"></i>Sign In';
+            }
+        }
+
+        // Restore token if already logged in
+        window.addEventListener('load', () => {
+            const stored = localStorage.getItem('authToken');
+            if (stored) {
+                authToken = stored;
+                const userName = localStorage.getItem('authUserName') || 'user';
+                document.getElementById('loginStatus').textContent = `Signed in as ${userName}`;
+            } else {
+                document.getElementById('status').textContent = 'Please sign in to run queries.';
+            }
+        });
+
+
+        let analyticsChart = null; // global chart instance
+
+        function useQuery(button) {
+            const query = button.textContent.replace(/"/g, '').trim();
+            document.getElementById('queryInput').value = query;
+        }
+
+        async function processQuery() {
+            const queryInput = document.getElementById('queryInput');
+            const submitBtn = document.getElementById('submitQuery');
+            const status = document.getElementById('status');
+            const query = queryInput.value.trim();
+            if (!isLoggedIn()) {
+                showNotification('Please sign in before running queries.', 'warning');
+                return;
+            }
+
+
+            if (!query) {
+                showNotification('Please enter a query', 'warning');
+                return;
+            }
+
+            // Update UI
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Processing...';
+            status.textContent = 'Processing your query with AI...';
+
+            try {
+                const response = await fetch('/api/test/query', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        ...(authToken ? { 'Authorization': 'Bearer ' + authToken } : {})
+                    },
+                    body: JSON.stringify({ query: query })
+                });
+
+                if (!response.ok) {
+                    throw new Error('HTTP error! status: ' + response.status);
+                }
+
+                const data = await response.json();
+                displayResults(data);
+                showNotification('Query processed successfully!', 'success');
+
+            } catch (error) {
+                console.error('Error:', error);
+                showNotification('Error processing query: ' + error.message, 'error');
+                status.textContent = 'Error occurred. Please try again.';
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-paper-plane mr-2"></i>Process Query';
+            }
+        }
+
+        function displayResults(data) {
+            // Show results section
+            document.getElementById('results').classList.remove('hidden');
+
+            // Display SQL
+            document.getElementById('sqlOutput').textContent = data.generatedSQL || 'No SQL generated';
+            document.getElementById('execTime').textContent = data.executionTime || 'N/A';
+            document.getElementById('confidence').textContent = data.confidence ?
+                (data.confidence * 100).toFixed(0) + '%' : 'N/A';
+
+            // Display insights
+            const insightsList = document.getElementById('insightsList');
+            insightsList.innerHTML = '';
+
+            if (data.insights && data.insights.length > 0) {
+                data.insights.forEach(function (insight, index) {
+                    const insightElement = document.createElement('div');
+                    insightElement.className = 'p-4 bg-gradient-to-r from-purple-50 to-blue-50 border-l-4 border-purple-500 rounded-lg';
+                    insightElement.innerHTML =
+                        '<div class="flex items-start">' +
+                        '<i class="fas fa-lightbulb text-purple-600 text-lg mr-3 mt-1"></i>' +
+                        '<div>' +
+                        '<p class="text-gray-800 font-medium">Insight ' + (index + 1) + '</p>' +
+                        '<p class="text-gray-600 mt-1">' + insight + '</p>' +
+                        '</div>' +
+                        '</div>';
+                    insightsList.appendChild(insightElement);
+                });
+            }
+
+            // Display query stats
+            const queryStats = document.getElementById('queryStats');
+            queryStats.innerHTML =
+                '<div class="text-center p-4 bg-blue-50 rounded-lg">' +
+                '<div class="text-2xl font-bold text-blue-600">' + (data.rowsReturned || 0) + '</div>' +
+                '<div class="text-sm text-gray-600">Rows Returned</div>' +
+                '</div>' +
+                '<div class="text-center p-4 bg-green-50 rounded-lg">' +
+                '<div class="text-2xl font-bold text-green-600">' + (data.executionTime || 'N/A') + '</div>' +
+                '<div class="text-sm text-gray-600">Execution Time</div>' +
+                '</div>' +
+                '<div class="text-center p-4 bg-purple-50 rounded-lg">' +
+                '<div class="text-2xl font-bold text-purple-600">' + (data.confidence ? (data.confidence * 100).toFixed(0) + '%' : 'N/A') + '</div>' +
+                '<div class="text-sm text-gray-600">AI Confidence</div>' +
+                '</div>';
+
+            // Small info text about rows
+            document.getElementById('rowsInfo').textContent =
+                (data.rowsReturned || 0) + ' row(s) returned from the database';
+
+            // Build chart from previewRows
+            buildAnalyticsChart(data.previewRows || []);
+
+            // Scroll to results
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+            document.getElementById('status').textContent = 'Query completed successfully!';
+        }
+
+        function buildAnalyticsChart(rows) {
+            // Safety check
+            if (!Array.isArray(rows) || rows.length === 0) {
+                console.log("No rows for chart.");
+                return;
+            }
+
+            console.log("Rows for chart:", rows);
+
+            const labels = [];
+            const values = [];
+
+            rows.forEach(r => {
+                // Prefer MonthYear; fallback to any other label-like field
+                const label =
+                    r.MonthYear ??
+                    r.Month ??
+                    r.Year ??
+                    r.CategoryName ??
+                    r.Name ??
+                    JSON.stringify(r);
+
+                // Prefer TotalSales; fallback to other numeric fields
+                const rawValue =
+                    r.TotalSales ??
+                    r.TotalAmount ??
+                    r.Revenue ??
+                    r.Amount ??
+                    r.Value ??
+                    0;
+
+                labels.push(String(label));
+                values.push(Number(rawValue)); //  force numeric
+            });
+
+            console.log("Chart labels:", labels);
+            console.log("Chart values:", values);
+
+            const canvas = document.getElementById("analyticsChart");
+            const ctx = canvas.getContext("2d");
+
+            // Destroy previous chart if exists
+            if (window.salesChart) {
+                window.salesChart.destroy();
+            }
+
+            // Calculate max for nice scaling
+            const maxValue = values.length > 0 ? Math.max(...values) : 0;
+
+            // Gradient fill
+            const gradient = ctx.createLinearGradient(0, 0, 0, 300);
+            gradient.addColorStop(0, "rgba(59, 130, 246, 0.5)");
+            gradient.addColorStop(1, "rgba(59, 130, 246, 0)");
+
+            window.salesChart = new Chart(ctx, {
+                type: "line",
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: "Total Sales",
+                        data: values,
+                        borderWidth: 4,
+                        borderColor: "#3b82f6",
+                        backgroundColor: gradient,
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: 5,
+                        pointBackgroundColor: "#1d4ed8",
+                        pointBorderColor: "#ffffff",
+                        pointBorderWidth: 2,
+                        pointHoverRadius: 7
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            suggestedMax: maxValue * 1.1 || 1, // avoid 0–1 fallback
+                            ticks: {
+                                // format large numbers nicely
+                                callback: function (value) {
+                                    return value.toLocaleString();
+                                }
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                autoSkip: true,
+                                maxTicksLimit: 12
+                            }
+                        }
+                    },
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                title: function (items) {
+                                    return items[0].label;
+                                },
+                                label: function (context) {
+                                    return "Sales: " + context.raw.toLocaleString();
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+
+
+
+        function showNotification(message, type) {
+            const colors = {
+                success: 'bg-green-500',
+                error: 'bg-red-500',
+                warning: 'bg-yellow-500',
+                info: 'bg-blue-500'
+            };
+
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 ${colors[type]} text-white px-6 py-3 rounded-lg shadow-lg z-50 transition-all duration-300 transform translate-x-full`;
+            notification.textContent = message;
+
+            document.body.appendChild(notification);
+
+            // Animate in
+            setTimeout(() => {
+                notification.classList.remove('translate-x-full');
+            }, 100);
+
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.classList.add('translate-x-full');
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        // Allow Ctrl+Enter to submit
+        document.getElementById('queryInput').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter' && e.ctrlKey) {
+                processQuery();
+            }
+        });
+    </script>
+</body>
+</html>
