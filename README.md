@@ -1,6 +1,6 @@
 ﻿
 
-#  Ai Analytics Platform
+#  AI Analytics Platform
 
 A full-stack **AI-powered data analytics dashboard** that lets you ask questions in **natural language** and automatically:
 
@@ -10,7 +10,7 @@ A full-stack **AI-powered data analytics dashboard** that lets you ask questions
 - Produces AI-generated business insights
 
 ---
-#Tech Stack
+##Tech Stack
 
 Backend
 
@@ -37,16 +37,16 @@ Chart.js for charts
 Vanilla JavaScript + Fetch API
 
 ### 1. Main Dashboard  
-![Dashboard](screenshots/Dashboard.png)
+![Dashboard](Output/Dashboard.png)
 
 ### 2. Natural Language Query Processing  
-![Query Processing](screenshots/QueryProcessing.png)
+![Query Processing](Output/QueryProcessing.png)
 
 ### 3. AI-Generated Insights  
-![AI Insights](screenshots/Insights.png)
+![AI Insights](Output/Insights.png)
 
 ### 4. Visual Analytics Charts  
-![Charts](screenshots/Charts.png)
+![Charts](Output/Charts.png)
 
 ---
 
